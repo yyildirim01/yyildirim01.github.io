@@ -2,9 +2,17 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RijPip Support</title><meta name="description" content="Get help with RijPip driving theory lessons, practice questions and exam simulations."><link rel="icon" href="../rijpip-assets/icon.png"><link rel="stylesheet" href="../rijpip-assets/style.css"></head>
 <body><header class="hero"><img class="logo" src="../rijpip-assets/icon.png" alt="RijPip icon"><span class="eyebrow">We're here to help</span><h1>RijPip Support</h1><p>Questions about lessons, practice, progress or an illustration? Tell us what happened.</p></header>
 <main class="wrap"><div class="panel"><nav class="nav" aria-label="RijPip pages"><a href="../rijpip-support/" aria-current="page">Support</a><a href="../rijpip-privacy/">Privacy</a></nav>
-<p><a class="cta" href="mailto:futuregames31@gmail.com?subject=RijPip%20support"><span aria-hidden="true">✉</span> Email RijPip support</a></p><p class="muted">futuregames31@gmail.com</p>
+<p id="question-context" class="muted" hidden></p><p><a class="cta" id="support-email" href="mailto:futuregames31@gmail.com?subject=RijPip%20support"><span aria-hidden="true">✉</span> Email RijPip support</a></p><p class="muted">futuregames31@gmail.com</p>
 <section class="item"><h2><span class="icon" aria-hidden="true">⚑</span>Report a question or image</h2><p>Include the question ID, what seems wrong and, if helpful, a screenshot. Please do not send passwords, payment details or other sensitive information. We review reports before changing educational content.</p></section>
-<section class="item"><h2><span class="icon" aria-hidden="true">▣</span>Where is my progress?</h2><p>RijPip currently keeps learning progress on your device. Check that you are using the same installation. Removing the app or clearing its data may remove local progress. In the app, Settings → Privacy lets you export a readable copy.</p></section>
+<section class="item"><h2><span class="icon" aria-hidden="true">▣</span>Where is my progress?</h2><p>RijPip currently keeps learning progress on your device. Check that you are using the same installation. Removing the app or clearing its data may remove local progress. In the app, Settings → Export data lets you share a readable copy.</p></section>
 <section class="item"><h2><span class="icon" aria-hidden="true">◷</span>How do I change reminders?</h2><p>Open Profile → Settings → Notifications. Reminders are off until you enable them and grant notification permission.</p></section>
 <section class="item"><h2><span class="icon" aria-hidden="true">◇</span>Purchases</h2><p>RijPip Plus is currently a preview. Store purchases and restore are not available yet. If this changes, the app will show the actual store price and terms before any purchase.</p></section>
-<p><small>RijPip is an independent learning app. It is not an official CBR app.</small></p></div></main><footer><a href="../rijpip-privacy/">Privacy</a><a href="mailto:futuregames31@gmail.com?subject=RijPip%20support">Contact</a></footer></body></html>
+<p><small>RijPip is an independent learning app. It is not an official CBR app.</small></p></div></main><footer><a href="../rijpip-privacy/">Privacy</a><a href="mailto:futuregames31@gmail.com?subject=RijPip%20support">Contact</a></footer><script>
+const id = new URLSearchParams(location.search).get('questionId');
+if (id && /^[A-Z0-9-]{1,40}$/.test(id)) {
+  const context = document.getElementById('question-context');
+  context.textContent = `Question ID: ${id}`;
+  context.hidden = false;
+  document.getElementById('support-email').href = `mailto:futuregames31@gmail.com?subject=${encodeURIComponent(`RijPip question ${id}`)}&body=${encodeURIComponent(`Question ID: ${id}\n\nWhat seems wrong:\n`)}`;
+}
+</script></body></html>
